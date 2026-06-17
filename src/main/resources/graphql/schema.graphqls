@@ -1,0 +1,16 @@
+type Query {
+    albums: [Album]
+    album(id: ID!): Album
+}
+
+type Mutation {
+    createAlbum(userId: Int!, title: String!): Album
+    updateAlbum(id: ID!, userId: Int, title: String): Album
+    deleteAlbum(id: ID!): Boolean
+}
+
+type Album {
+    id: ID
+    userId: Int
+    title: String
+}

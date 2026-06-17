@@ -1,0 +1,27 @@
+syntax = "proto3";
+package weather;
+
+option java_package = "hr.algebra.albums_backend.grpc";
+option java_outer_classname = "WeatherProto";
+option java_multiple_files = true;
+
+service WeatherService {
+  rpc GetTemperature (CityRequest) returns (TemperatureResponse);
+}
+
+message CityRequest {
+  string city_name = 1;
+}
+
+message TemperatureResponse {
+  repeated CityTemperature results = 1;
+}
+
+message CityTemperature {
+  string city = 1;
+  string temperature = 2;
+  string description = 3;
+}
+
+//defines one service WeatherService with one method
+//GetTemperature that takes a city name and returns a list of city temperature
